@@ -32,10 +32,27 @@ Bu dosya projenin büyük resmini minimum satırla özetler. Detaylar sırası g
 1. **Catalog Service:** İlk çalışan servis şablonu (API, DDD katmanları, PostgreSQL, Docker, unit test)
 2. **Inventory Service:** Ayrı DB, stok rezervasyonu, optimistic locking / race condition
 3. **Basket Service:** Redis key tasarımı, TTL, checkout öncesi Catalog'dan fiyat doğrulama
-4. **Order Service:** Aggregate Root, durum geçişleri (`Pending → Confirmed/Cancelled → Preparing → Shipped → Delivered`), CQRS
-5. **RabbitMQ & EDA:** Topic exchange, DLQ, Outbox Pattern, Idempotent Consumer, Saga
+4. **Order Service:** Aggregate Root, durum geçişleri (`Pending → Confirmed/Cancelled → Preparing → Shipped → Delivered`), CQRS, `Basket`/`Catalog` HTTP doğrulaması ile `Pending` sipariş oluşturma
+5. **RabbitMQ & EDA:** `Order ↔ Inventory` stok rezervasyon akışı, Topic exchange, DLQ, Outbox Pattern, Idempotent Consumer, Saga
 6. **SignalR & Notification:** `user:{userId}` grupları, JWT auth, canlı sipariş takibi ve React + TypeScript frontend arayüzü
 7. **YARP Gateway & Identity:** Reverse proxy, JWT, rate limiting
-8. **Test Mühendisliği:** Unit + Testcontainers Integration + E2E & dağıtık hata senaryoları
+8. **Test Mühendisliği:** Unit + Testcontainers Integration + E2E & dağıtık hata senaryoları *(son 1 ürün yarışı, duplicate event, servis/Redis kesintileri, yetkisiz erişim, iptalde stok iadesi)*
 9. **Observability:** Serilog, OpenTelemetry, distributed tracing, health checks
 10. **CI/CD & Deployment:** GitHub Actions + Docker Compose
+
+## 4. Hedef Klasör ve Katman Yapısı (Esnek Rehber)
+
+```text
+CommerceCore/
+├── src/
+│   ├── Gateway/CommerceCore.Gateway/
+│   ├── Services/
+│   │   ├── Catalog/      (API, Application, Domain, Infrastructure)
+│   │   ├── Inventory/    (API, Application, Domain, Infrastructure)
+│   │   ├── Order/        (API, Application, Domain, Infrastructure)
+│   │   ├── Basket/       (API, Application, Infrastructure — zengin domain yok)
+│   │   ├── Notification/ (API, Application, Infrastructure — zengin domain yok)
+│   │   └── Identity/     (Identity.API)
+│   └── BuildingBlocks/   (Observability, Messaging, SharedKernel — ihtiyaç doğdukça)
+└── tests/                (UnitTests, IntegrationTests, E2ETests)
+```
