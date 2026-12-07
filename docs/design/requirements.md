@@ -1,6 +1,6 @@
 # CommerceCore — MVP Gereksinimleri (`Requirements`)
 
-Bu doküman CommerceCore ilk sürümünün (MVP) fonksiyonel, fonksiyonel olmayan gereksinimlerini ve kapsam sınırlarını netleştirir. Context'i şişirmemek için yalnızca çekirdek ihtiyaçlar listelenmiştir.
+Bu doküman CommerceCore ilk sürümünün (MVP) fonksiyonel, fonksiyonel olmayan gereksinimlerini ve kapsam sınırlarını tanımlar.
 
 ---
 
@@ -40,7 +40,7 @@ Bu doküman CommerceCore ilk sürümünün (MVP) fonksiyonel, fonksiyonel olmaya
 - Kullanıcı e-posta ve parola ile kayıt olup giriş yapabilmelidir.
 - Başarılı girişte JWT access token ve refresh token üretilmelidir.
 - Rol bazlı erişim (`Customer`, `Admin`) korunmalıdır.
-- *(Geliştirme sırası gereği ilk servis iskeletlerinde test kimliği kullanılacak, Aşama 7'de merkezi Identity/Gateway bağlanacaktır.)*
+- *(Merkezi Identity ve Gateway kimlik doğrulaması Aşama 7 kapsamında servislere entegre edilir.)*
 
 ### `FR-02` Ürün ve Kategori Yönetimi (`Catalog`)
 - Admin yeni kategori ve ürün oluşturabilmeli, ürün bilgilerini/fiyatını güncelleyebilmeli, ürünü aktif/pasif yapabilmelidir.

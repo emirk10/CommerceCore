@@ -34,4 +34,5 @@ ASP.NET Core, Domain-Driven Design (DDD) ve Event-Driven Architecture (EDA) yakl
 - [MVP Gereksinimleri](docs/design/requirements.md) — Kapsam sınırları, aktörler ve sistem gereksinimleri
 - [Bounded Context & Context Map](docs/design/context-map.md) — Servis sınırları ve iletişim yönleri
 - [Domain & Checkout Akışı](docs/design/domain-and-checkout.md) — Entity kuralları, durum geçişleri ve checkout senaryoları
+- [Catalog Servis Kontratı](docs/services/catalog.md) — Ürün ve kategori domain kuralları, DTO'lar ve API uç noktaları
 - [Mimari Karar Kayıtları (ADR)](docs/adr/adrs.md) — Teknik ve mimari karar kayıtları

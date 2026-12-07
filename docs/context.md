@@ -1,6 +1,6 @@
 # CommerceCore — Kompakt Mimari Haritası
 
-Bu dosya projenin büyük resmini minimum satırla özetler. Detaylar sırası geldikçe `docs/services/` ve `docs/adr/` altına eklenecektir.
+Bu doküman CommerceCore platformunun servis sınırlarını, asenkron olay akışını, geliştirme yol haritasını ve dizin mimarisini özetler. Servis kontratları `docs/services/`, mimari kararlar `docs/adr/` altında yer alır.
 
 ## 1. Servisler ve Veri Sahipliği
 
@@ -40,7 +40,7 @@ Bu dosya projenin büyük resmini minimum satırla özetler. Detaylar sırası g
 9. **Observability:** Serilog, OpenTelemetry, distributed tracing, health checks
 10. **CI/CD & Deployment:** GitHub Actions + Docker Compose
 
-## 4. Hedef Klasör ve Katman Yapısı (Esnek Rehber)
+## 4. Klasör ve Katman Yapısı
 
 ```text
 CommerceCore/
@@ -53,6 +53,6 @@ CommerceCore/
 │   │   ├── Basket/       (API, Application, Infrastructure — zengin domain yok)
 │   │   ├── Notification/ (API, Application, Infrastructure — zengin domain yok)
 │   │   └── Identity/     (Identity.API)
-│   └── BuildingBlocks/   (Observability, Messaging, SharedKernel — ihtiyaç doğdukça)
+│   └── BuildingBlocks/   (Observability, Messaging, SharedKernel)
 └── tests/                (UnitTests, IntegrationTests, E2ETests)
 ```

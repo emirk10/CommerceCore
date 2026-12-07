@@ -1,6 +1,6 @@
 # CommerceCore — Architecture Decision Records (ADR)
 
-Bu dosya mimari kararların gerekçelerini ve sonuçlarını kaydetmek içindir.
+Bu doküman, CommerceCore mimarisinde alınan temel teknik kararları, değerlendirilen alternatifleri ve sonuçlarını (trade-off) kayıt altına alır.
 
 ---
 
@@ -19,8 +19,8 @@ CommerceCore platformunun servis sınırları, deploy modeli ve iletişim mimari
 ### Karar ve Gerekçe
 **Microservices** mimarisi seçilmiştir.
 - Her iş alanının (Catalog, Basket, Inventory, Order, Notification, Identity) kendi sorumluluk ve ölçekleme sınırlarını koruması hedeflenmektedir.
-- Projenin temel amacı yalnızca çalışan bir e-ticaret sitesi çıkarmak değil; servis izolasyonu, event-driven iletişim, eventual consistency ve distributed tracing gibi dağıtık sistem pratiklerini uygulamalı olarak öğrenmektir.
-- Bağımsız servis sınırları sayesinde ileride yeni bir servis veya akış eklerken diğer servislerin kodu ve context'i etkilenmez.
+- Platform; servis izolasyonu, veri sahipliği, event-driven iletişim, eventual consistency ve distributed tracing gibi dağıtık sistem gereksinimlerini gerçekçi sınırlar altında karşılamak üzere tasarlanmıştır.
+- Fiziksel servis sınırları sayesinde yeni bir iş akışı veya servis eklendiğinde mevcut servislerin kod tabanı ve dağıtım yaşam döngüsü etkilenmez.
 
 ### Sonuçlar / Maliyetler (Trade-off'lar)
 - Ağ gecikmesi, kısmi servis kesintileri ve distributed transaction yerine eventual consistency yönetilmesi gerekir.
