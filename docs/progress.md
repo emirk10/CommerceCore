@@ -4,7 +4,7 @@
 
 ## Mevcut Aşama
 - **Aktif Aşama:** Aşama 1 — Catalog Service
-- **Durum:** Aşama 0 (Architecture & Domain Design) tamamlandı.
+- **Durum:** `Catalog.Domain`, `Catalog.Application`, `Catalog.Infrastructure` katmanları ve PostgreSQL veritabanı şeması tamamlandı; API uç noktaları ve birim testleri aşamasında.
 
 ## Sonraki Aşamalara Planlanan Bileşenler
 Aşağıdaki bileşenler ilgili yol haritası aşamalarında devreye alınacaktır:
@@ -16,13 +16,14 @@ Aşağıdaki bileşenler ilgili yol haritası aşamalarında devreye alınacakt�
 ## Aktif Görev Listesi — Aşama 1 (`Catalog Service`)
 - [x] `docs/services/catalog.md` — Catalog API kontratı, entity/kurallar ve endpoint özeti
 - [x] `CommerceCore.sln` + `Catalog` katman iskeleti (`Domain`, `Application`, `Infrastructure`, `API`)
-- [ ] `docker-compose.yml` içinde PostgreSQL kurulumu ve EF Core migration
-- [ ] Ürün & Kategori CRUD, validation, pagination/filtering/sorting ve global error handling
-- [ ] Domain & handler unit testleri (`dotnet test`)
+- [x] `Catalog.Domain` entity/kuralları ve `Catalog.Application` command/query handler'ları
+- [x] `docker-compose.yml` içinde PostgreSQL kurulumu (`localhost:5433`) ve EF Core `InitialCreate` migration
+- [ ] `Catalog.API` Minimal API uç noktaları (`/api/categories`, `/api/products`) ve `ProblemDetails` merkezi hata yönetimi
+- [ ] `Catalog.UnitTests` domain & handler unit testleri (`dotnet test`)
 
 ## Tamamlananlar
 - [x] Dokümantasyon ve mimari takip düzeni (`docs/context.md`, `docs/progress.md`)
 - [x] Aşama 0: MVP gereksinimleri (`requirements.md`), Context Map (`context-map.md`), Domain & Checkout (`domain-and-checkout.md`), İlk 3 ADR (`adrs.md`)
 
 ## Sıradaki Hedef
-`Catalog.Infrastructure` katmanında PostgreSQL / EF Core entegrasyonunu tamamlamak ve `Catalog.API` uç noktalarını devreye almak.
+`Catalog.API` katmanında Minimal API uç noktalarını, handler DI kayıtlarını ve `ProblemDetails` tabanlı merkezi hata yönetimini tamamlayıp ardından `Catalog.UnitTests` testlerini yazmak.
