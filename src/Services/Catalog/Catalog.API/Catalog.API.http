@@ -1,6 +1,17 @@
 @Catalog.API_HostAddress = http://localhost:5224
 
-GET {{Catalog.API_HostAddress}}/weatherforecast/
+### Kategorileri listele
+GET {{Catalog.API_HostAddress}}/api/categories
 Accept: application/json
 
-###
+### Yeni kategori oluştur
+POST {{Catalog.API_HostAddress}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "Elektronik"
+}
+
+### Ürünleri sayfalı listele
+GET {{Catalog.API_HostAddress}}/api/products?page=1&pageSize=12&sort=newest
+Accept: application/json
