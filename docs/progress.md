@@ -3,27 +3,31 @@
 > Bu dosya CommerceCore projesinin güncel ilerleme durumunu ve sıradaki hedeflerini takip eder.
 
 ## Mevcut Aşama
-- **Aktif Aşama:** Aşama 1 — Catalog Service
-- **Durum:** `Catalog.Domain`, `Catalog.Application`, `Catalog.Infrastructure` katmanları ve PostgreSQL veritabanı şeması tamamlandı; API uç noktaları ve birim testleri aşamasında.
+- **Tamamlanan Son Aşama:** Aşama 1 — Catalog Service
+- **Sıradaki Aktif Aşama:** Aşama 2 — Inventory Service
+- **Durum:** `Catalog` servisi tüm katmanları (`Domain`, `Application`, `Infrastructure`, `API`), PostgreSQL şeması, RFC 7807 `ProblemDetails` merkezi hata yönetimi, canlı uç nokta doğrulaması ve `Catalog.UnitTests` (47 birim testi) ile tamamlandı.
 
 ## Sonraki Aşamalara Planlanan Bileşenler
 Aşağıdaki bileşenler ilgili yol haritası aşamalarında devreye alınacaktır:
-- YARP API Gateway ve merkezi Identity/JWT doğrulaması *(Aşama 7)*
-- SignalR canlı bildirim altyapısı, React Frontend, OpenTelemetry ve CI/CD *(Aşama 6, 9, 10)*
+- `Inventory Service`: Ayrı PostgreSQL veritabanı, stok rezervasyonu ve optimistic locking / concurrency kontrolü *(Aşama 2)*
+- `Catalog` toplu ürün fiyat/aktiflik doğrulama uç noktası ve Redis cache *(Aşama 3-4 `Basket` & `Order` checkout entegrasyonu)*
 - RabbitMQ, Outbox Pattern ve Saga orkestrasyonu *(Aşama 5)*
-- `Catalog` toplu ürün fiyat/aktiflik doğrulama uç noktası *(Aşama 3-4 `Basket` & `Order` checkout entegrasyonu)*
+- SignalR canlı bildirim altyapısı ve React Frontend *(Aşama 6)*
+- YARP API Gateway ve merkezi Identity/JWT doğrulaması *(Aşama 7)*
+- Testcontainers entegrasyon/E2E testleri, OpenTelemetry ve CI/CD *(Aşama 8, 9, 10)*
 
-## Aktif Görev Listesi — Aşama 1 (`Catalog Service`)
+## Tamamlanan Görev Listesi — Aşama 1 (`Catalog Service`)
 - [x] `docs/services/catalog.md` — Catalog API kontratı, entity/kurallar ve endpoint özeti
 - [x] `CommerceCore.sln` + `Catalog` katman iskeleti (`Domain`, `Application`, `Infrastructure`, `API`)
 - [x] `Catalog.Domain` entity/kuralları ve `Catalog.Application` command/query handler'ları
 - [x] `docker-compose.yml` içinde PostgreSQL kurulumu (`localhost:5433`) ve EF Core `InitialCreate` migration
-- [ ] `Catalog.API` Minimal API uç noktaları (`/api/categories`, `/api/products`) ve `ProblemDetails` merkezi hata yönetimi
-- [ ] `Catalog.UnitTests` domain & handler unit testleri (`dotnet test`)
+- [x] `Catalog.API` Minimal API uç noktaları (`/api/categories`, `/api/products`), `AddCatalogApplication` DI kayıtları ve `ProblemDetails` merkezi hata yönetimi (+ canlı PostgreSQL doğrulaması)
+- [x] `Catalog.UnitTests` domain & application handler birim testleri (`47/47` başarılı `dotnet test`)
 
 ## Tamamlananlar
 - [x] Dokümantasyon ve mimari takip düzeni (`docs/context.md`, `docs/progress.md`)
 - [x] Aşama 0: MVP gereksinimleri (`requirements.md`), Context Map (`context-map.md`), Domain & Checkout (`domain-and-checkout.md`), İlk 3 ADR (`adrs.md`)
+- [x] Aşama 1: `Catalog Service` (DDD katmanları, Minimal API, PostgreSQL + EF Core, `ProblemDetails`, `Catalog.UnitTests`)
 
 ## Sıradaki Hedef
-`Catalog.API` katmanında Minimal API uç noktalarını, handler DI kayıtlarını ve `ProblemDetails` tabanlı merkezi hata yönetimini tamamlayıp ardından `Catalog.UnitTests` testlerini yazmak.
+Aşama 2 (`Inventory Service`) kapsamında `feat/inventory-service` branch'ine geçerek `docs/services/inventory.md` servis kontratını oluşturmak; ayrı PostgreSQL veritabanı, stok rezervasyon modeli ve optimistic locking (race condition önleme) yapısını tasarlayıp kodlamak.
